@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+  <!--   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Embodied Multimedia: When Multimodal Signal Processing Meets Embodied Intelligence</title>
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/img/icmelogo.png" />
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet"
+        type="text/css" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link href="assets/css/mycss.css" rel="stylesheet" />
+    <script>
+        // 检测窗口宽度并添加或移除元素
+        function toggleElementBasedOnWidth() {
+            const minWidth = 1024; // 最小宽度阈值
+            const elementId = 't'; // 要操作的元素的 ID
+            const element = document.getElementById(elementId);
+            const currentWidth = window.innerWidth; // 获取当前窗口宽度;
+            if (currentWidth < minWidth) {
+                // 如果窗口宽度小于最小宽度且元素存在，则移除元素
+                element.style.display='none'
+            } else if (currentWidth >= 1024) {
+                // 如果窗口宽度大于或等于最小宽度且元素不存在，则添加元素
+
+                element.style.display='flex'
+            }
+        }
+
+        // 监听窗口大小变化事件
+        window.addEventListener('resize', toggleElementBasedOnWidth);
+        document.addEventListener('DOMContentLoaded', toggleElementBasedOnWidth);
+        // 页面加载时执行一次检查
+        toggleElementBasedOnWidth();
+    </script>
+    <style>
+        hr {
+            border: none;
+            left: 0;
+            width: 50%;
+            height: 1px;
+            background-color: #ffffff; /* 横线的颜色 */
+            margin-top: 2px; /* 上边距 */
+            margin-bottom: 2px; /* 下边距 */
+        }
+
+.div-background {
+            margin:0px;
+            background: url('assets/img/1.png') no-repeat;
+            background-size: contain;
+            /* background-size: cover !important;*/
+            background-position: center 50% !important;
+        }
+        .MM_logo{
+            width: 20%;
+            mix-blend-mode: normal;
+        }
+        .aim_logo{
+            z-index: 1;
+            width: 12%;
+            mix-blend-mode: normal;
+        }
+        .aiac_logo{
+            width: 15%;
+            mix-blend-mode: multiply;
+        }
+        .rose_logo{
+            width: 12%;
+            mix-blend-mode: multiply;
+            /* multiply是混合模式，rgb相乘。normal是rgb叠加。 */
+            /* mix-blend-mode: multiply; */
+        }
+        #submit{
+            background-color: skyblue;
+            vertical-align: middle; /* 垂直居中对齐 */
+            border: none;
+            margin-left: 10px; /* 文本和按钮之间的距离 */
+            color:white;
+            border-radius: 8px;
+        }
+        .avatar1 {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .avatar2 {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .avatar3 {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .avatar4 {
+            object-fit: cover;
+            object-position: center 10%;
+        }
+        .avatar5 {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .avatar6 {
+            object-fit: cover;
+            object-position: center 15%;
+        }
+        .image-container img {
+            width: 50%;
+            /* height: 100%;  */
+            object-fit: contain;
+        }
+        .navlogo {
+            width: 10%;
+        }
+        #logo-nav-bar {
+            width: 100%;
+        }
+
+
+
+
+        /* .image-container::after {
+            content: "";
+            display: block;
+            width: 12rem;
+            height: 1px;
+            background: #fff;
+            position: relative;
+            bottom: -1px;
+        } */
+        @media (min-width: 576px){
+            .col-sm-3{
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-sm-4{
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-lg-3 {
+                max-width: 100%;
+            }
+        }
+        @media (min-width: 768px){
+            .col-sm-3{
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-sm-4{
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+            .col-lg-3 {
+                max-width: 100%;
+            }
+        }
+        @media (min-width: 1024px){
+            .col-sm-3{
+                flex: 0 0 25%;
+                max-width: 25%;
+            }
+            .col-sm-4{
+                flex: 0 0 33%;
+                max-width: 33%;
+            }
+            .col-lg-3 {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 1024px){
+            .navlogo{
+                display: grid;
+                width: 100%;
+                grid-template-columns: 1fr 3fr;
+            }
+            .buttonstyle{
+                display: flex;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 1024px) {
+        #logo-nav-bar {
+            display: none;
+        }
+
+    }
+    .navbar {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        background-color: white !important;
+    }
+
+    .nav-link {
+        color: #2C3E50 !important;
+        transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+        background-color: #006699 !important;
+        color: white !important;
+        border-radius: 5px;
+    }
+
+    .navbar-toggler {
+        background-color: #006699 !important;
+    }
+
+    .navbar-toggler:hover {
+        background-color: #004d73 !important;
+    }
+
+    /* 移除原来的bg-secondary类的背景色 */
+    .bg-secondary {
+        background-color: transparent !important;
+    }
+    .navbar {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        background: linear-gradient(to right, #f8f9fa, #ffffff, #f8f9fa) !important;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .nav-link {
+        color: #2C3E50 !important;
+        transition: all 0.3s ease;
+        position: relative;
+        font-weight: 500;
+    }
+
+    .nav-link:hover {
+        background-color: #006699 !important;
+        color: white !important;
+        border-radius: 5px;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0,102,153,0.2);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: #006699;
+        transition: all 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+        left: 0;
+    }
+
+    .navbar-toggler {
+        background-color: #006699 !important;
+        border: none;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-toggler:hover {
+        background-color: #004d73 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* 移除原来的bg-secondary类的背景色 */
+    .bg-secondary {
+        background-color: transparent !important;
+    }
+
+    /* 添加一些微妙的动画效果 */
+    .navbar-nav {
+        transition: all 0.3s ease;
+    }
+
+    .navbar-nav:hover .nav-link:not(:hover) {
+        opacity: 0.8;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 992px) {
+        .navbar {
+            background: #ffffff !important;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem !important;
+            margin: 0.2rem 0;
+        }
+
+        .nav-link:hover {
+            transform: none;
+        }
+    }
+    .nav-link {
+        color: #2C3E50 !important;
+        transition: all 0.3s ease;
+        position: relative;
+        font-weight: 500;
+        font-size: 1.1rem !important;  /* 增加字体大小 */
+        letter-spacing: 0.5px;  /* 增加字母间距，提高可读性 */
+    }
+
+
+
+    /* Presentations section */
+    .presentation-card {
+        border: none;
+        border-left: 5px solid #006699;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        background-color: #ffffff;
+    }
+
+    .presentation-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .presentation-card .card-title {
+        color: #2C3E50;
+        line-height: 1.35;
+    }
+
+    .presentation-type {
+        display: inline-block;
+        background-color: #006699;
+        color: #ffffff;
+        border-radius: 20px;
+        padding: 0.35rem 0.75rem;
+        font-weight: 700;
+        margin-right: 0.75rem;
+    }
+
+    .presentation-time {
+        color: #6c757d;
+        font-weight: 600;
+    }
+
+    .presentation-abstract {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #5f6b7a;
+        text-align: justify;
+    }
+
+    .presentation-authors {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #6c757d;
+    }
+
+
+
+    /* Navigation tuning after adding Presentations */
+    #mainNav .container {
+        max-width: none !important;
+        width: auto !important;
+        margin-left: 10rem !important;
+        margin-right: auto !important;
+        padding-left: 0 !important;
+        padding-right: 1rem !important;
+    }
+
+    #mainNav .navbar-collapse {
+        justify-content: flex-start !important;
+    }
+
+    #mainNav .navbar-nav {
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: flex-start !important;
+        width: auto;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+    #mainNav .nav-item {
+        margin-left: 0.22rem !important;
+        margin-right: 0.22rem !important;
+    }
+
+    #mainNav .nav-link {
+        white-space: nowrap;
+        font-size: 1.05rem !important;
+        letter-spacing: 0.35px !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    @media (min-width: 992px) and (max-width: 1350px) {
+        #mainNav .container {
+            margin-left: 1rem !important;
+            padding-right: 0.5rem !important;
+        }
+
+        #mainNav .nav-item {
+            margin-left: 0.12rem !important;
+            margin-right: 0.12rem !important;
+        }
+
+        #mainNav .nav-link {
+            font-size: 0.95rem !important;
+            letter-spacing: 0.1px !important;
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+
+        .navlogo {
+            width: 8%;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        #mainNav .container {
+            width: 100% !important;
+            margin-left: 0 !important;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+        }
+
+        #mainNav .navbar-nav {
+            flex-wrap: wrap !important;
+            align-items: flex-start;
+        }
+
+        #mainNav .nav-link {
+            white-space: normal;
+            font-size: 1rem !important;
+        }
+    }
+
+    </style>
+</head>
+
+
+<body id="page-top">
+    <!-- Navigation -->
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg text-uppercase fixed-top" id="mainNav">
+    <div class="navlogo">
+        <div class="buttonstyle">
+            <button
+            style="background-color: #004d73 !important;"
+            class="navbar-toggler navbar-toggler-right text-uppercase font-weight-bold text-white rounded"
+                type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive"
+                aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <img id="logo-nav-bar" src="assets/img/icmelogo.png" alt="">
+    </div>
+    <div class="container">
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#topics" id="CallforPapers">Call for Papers</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#schedule">DATES</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#submission" id="Submission">Submission</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#speakers">Keynotes</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#GeneralChairs">Organizers</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#ProgramCommittee">Program Committee</a>
+                </li>
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded js-scroll-trigger" href="#presentations">Presentations</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Masthead -->
+    <header style="background-color: rgb(255, 255, 255) !important;width: 100vw;" class="masthead bg-primary text-white text-center div-background">
+        <!-- <div class="container d-flex align-items-center flex-column"> -->
+            <!-- MM的背景图有些看不清楚，加了黑色底色。但是图片还是有些看不清楚。删除黑色底色用上面的注释的div class -->
+        <div style="background-color: rgba(0,0,0,0.5); padding: 2rem;" class="container d-flex align-items-center flex-column">
+
+            <!-- Masthead Heading -->
+            <h1 class="masthead-heading mb-0">Embodied Multimedia: When Multimodal Signal Processing Meets Embodied Intelligence
+
+            </h1>
+
+            <!-- Masthead Subheading -->
+            <p class="masthead-subheading font-weight-light mb-0">
+                Co-located with the IEEE International Conference on Multimedia and Expo 2026
+                <br/>
+                5 July - 9 July 2026, Bangkok, Thailand
+                <br />
+            </p>
+            <!-- <div style="padding-bottom: 5rem;"> -->
+                <!-- <img src="assets/img/mm2025.png" class="MM_logo" alt="MM_logo"> -->
+                <!-- <br> -->
+<!--                 <img src="assets/img/logo/aim_logo.png" class="aim_logo" alt="aim_logo">
+                <img src="assets/img/logo/aiac_logo.jpg" class="aiac_logo" alt="aiac_logo">
+                <img src="assets/img/logo/rose_logo.jpg" class="rose_logo" alt="rose_logo"> -->
+            <!-- </div> -->
+        </div>
+    </header>
+    <section class="page-section portfolio bg-light" id="">
+        <div class="container">
+            <!-- About Section Heading -->
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">overview</h2>
+
+            <!--<h3>Topics</h3>-->
+            <p class="lead text-justify">
+                Embodied Intelligence is redefining AI by shifting focus from abstract reasoning to learning through physical interaction. In embodied systems, multimedia serves as the essential medium for perception, communication, and action, enabling intelligent agents to see, hear, sense, and act within dynamic environments. Because embodied AI creates closed-loop “Perception-Decision-Action” structures, the behavior of such systems emerges from continuous environmental engagement rather than static dataset processing.
+                <br />
+                <br />
+                Our workshop brings together researchers from signal processing, computer vision, robotics, and network communications to address critical challenges in building next-generation intelligent systems. We propose a Five-Layer Unified Architecture encompassing:<ul class="lead">
+                    <li><b>Active data acquisition with semantic-preserving compression.</b></li>
+                    <li><b>Task-oriented semantic communication.</b></li>
+                    <li><b>World models for cognitive reasoning.</b></li>
+                    <li><b>Immersive VR/AR interaction.</b></li>
+                    <li><b>Physiological signal-based evaluation.</b></li>
+                </ul>
+            <p class="lead text-justify">
+            With spatial computing devices and humanoid robots becoming reality, the time is ripe for establishing Embodied Multimedia as a coherent research agenda.
+
+        </div>
+    </section>
+    <section class="page-section portfolio bg-transparent" id="topics">
+        <div class="container">
+            <!-- About Section Heading -->
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Topics and Areas</h2>
+
+            <!--<h3>Topics</h3>-->
+            <p class="lead text-justify">
+                We invite submissions on topics including but not limited to:
+                <br />
+                <ul class="lead">
+                    <li><b>Active perception and viewpoint planning.</b></li>
+                    <li><b>Multi-sensor fusion strategies for embodied agents.</b></li>
+                    <li><b>Task-oriented E2E compression for embodied systems.</b></li>
+                    <li><b>Semantic communication for embodied tasks.</b></li>
+                    <li><b>Edge-cloud collaborative computing for multimedia.</b></li>
+                    <li><b>Retrieval-Augmented Generation for embodied agents.</b></li>
+                    <li><b>Cross-modal retrieval in dynamic environments.</b></li>
+                    <li><b>World models and predictive learning.</b></li>
+                    <li><b>Embodied generation and environment creation.</b></li>
+                    <li><b>High-fidelity avatar generation and motion synthesis.</b></li>
+                    <li><b>Human-avatar interaction and motion capture.</b></li>
+                    <li><b>VR/AR content rendering and display technologies.</b></li>
+                    <li><b>Haptic rendering and multimodal feedback systems.</b></li>
+                    <li><b>Physiological signal-based user experience evaluation.</b></li>
+                    <li><b>Novel metrics for immersion and interaction comfort.</b></li>
+                    <li><b>Adaptive optimization based on real-time user feedback.</b></li>
+
+                    
+                    
+                    
+                </ul>
+        </div>
+    </section>
+
+    <!-- <section class="page-section portfolio bg-light" id="relevance">
+
+
+        <div class="container">
+
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Relevance to ACM Multimedia 2023</h2>
+
+            <p class="lead text-justify">
+
+                The proposed Workshop will focus on the different aspects of industry multimedia computing and measurements with advanced artificial intelligence models, i.e., deep learning, natural language processing, semantic analysis, and pattern recognition. It provides an opportunity for input from multimedia computing-oriented researchers and those from the industry. To the best of our knowledge, this topic has not yet been the central focus of any of the ACM MM workshops. The particular scope of the suggested workshop falls well within the scope of the ACM MM 2023 and would benefit its reader audience. The reputation and popularity of the ACMM MM conference will definitely contribute to the synergy between this and adjacent or complementary fields.
+
+                
+            </p>
+        </div>
+    </section> -->
+
+    <!-- <section class="page-section bg-light" id="accepted-papers">
+
+
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Accepted Papers</h2>
+
+            <h3 class="text-center text-uppercase my-2">Full Papers</h3>
+            <ul>
+                <li><b>Graph2Feat: Inductive Link Prediction via Knowledge Distillation.</b> Ahmed E. Samy, Zekarias T. Kefato and Sarunas Girdzijauskas; (Representation) <a href="" target="_blank" style="color: lightgray;">read paper <i class="fas fa-file-pdf"></i> (available soon)</a></li>
+                <li><b>Assessing Scientific Contributions in Data Sharing Spaces.</b> Kacy Adams, Fernando Spadea, Conor Flynn and Oshani Seneviratne; (Assessment) <a href="https://arxiv.org/abs/2303.10476" target="_blank">read paper <i class="fas fa-file-pdf"></i></a></li>
+                <li><b>A New Annotation Method and Dataset for Layout Analysis of Long Documents.</b> Aman Ahuja, Kevin Dinh, Brian Dinh, William A. Ingram and Edward Fox; (Representation) <a href="" target="_blank" style="color: lightgray;">read paper <i class="fas fa-file-pdf"></i> (available soon)</a></li>
+                <li><b>Towards InnoGraph: A Knowledge Graph for AI Innovation.</b> M.Besher Massri, Blerina Spahiu, Marko Grobelnik, Vladimir Alexiev, Matteo Palmonari and Dumitru Roman; (Representation) <a href="https://zenodo.org/record/7750707#.ZBd9vHbMISE" target="_blank">read paper <i class="fas fa-file-pdf"></i></a></li></ul>
+
+            <h3 class="text-center text-uppercase my-2">Short Papers</h3>
+            <ul>
+                <li><b>Graph Embedding for Mapping Interdisciplinary Research Networks.</b> Eoghan Cunningham and Derek Greene; (Representation) <a href="https://arxiv.org/abs/2302.01826" target="_blank">read paper <i class="fas fa-file-pdf"></i></a></li>
+                <li><b>Cross-Team Collaboration and Diversity in the Bridge2AI Project.</b> Huimin Xu, Chitrank Gupta, Zhandos Sembay, Swathi Thaker, Pamela Payne-Foster, Jake Chen and Ying Ding; (Assessment) <a href="" target="_blank" style="color: lightgray;">read paper <i class="fas fa-file-pdf"></i> (available soon)</a></li>
+                <li><b>NASA Science Mission Directorate Knowledge Graph Discovery.</b> Roelien C. Timmer, Megan Mark, Fech Scen Khoo, Marcella Scoczynski Ribeiro Martins, Anamaria Berea, Greg Renard, Kaylin Bugbee and Emily Foshee; (Representation) <a href="https://arxiv.org/abs/2303.10871" target="_blank">read paper <i class="fas fa-file-pdf"></i></a></li>
+                <li><b>Scientific Data Extraction from Oceanographic Papers.</b> Bartal Eyðfinsson Veyhe, Tomer Sagi and Katja Hose; (Discoverability) <a href="" target="_blank" style="color: lightgray;">read paper <i class="fas fa-file-pdf"></i> (available soon)</a></li>
+                <li><b>hp-frac: An index to determine Awarded Researchers.</b> Aashay Singhal and Kamalakar Karlapalem; (Assessment) <a href="" target="_blank" style="color: lightgray;">read paper <i class="fas fa-file-pdf"></i> (available soon)</a></li>
+                <li><b>Application of an ontology for model cards to generate computable artifacts for linking machine learning information from biomedical research.</b> Muhammad Amith, Licong Cui, Kirk Roberts and Cui Tao; (Discoverability) <a href="https://arxiv.org/abs/2303.11991" target="_blank">read paper <i class="fas fa-file-pdf"></i></a></li>
+            </ul>
+        </div>
+    </section> -->
+
+
+    <!-- <section class="page-section portfolio bg-light" id="significance">
+
+
+        <div class="container">
+
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Significance</h2>
+
+            <p class="lead text-justify">
+
+                Considering the significance of multimedia computing for smart manufacturing, this workshop will be a timely platform to bring together researchers to further explore innovative multimedia computing methods for intelligent industry applications in the era of Industry 5.0. The significance of this workshop is to bring the latest theoretical and practical advancements in artificial intelligence, the Internet of things, 5G, image processing, and big data to the field of multimedia. With the support of advanced multimedia computing technologies, the significant insights and knowledge hidden behind industry sensors can be capitalized for process optimization, anomaly detection, energy management, and so on. We must try our best to mine and extract knowledge out of industry multimedia big data through a series of intelligent technologies and methods, including sensor data planning, acquisition, preprocessing, storage, analytical mining, visualization, and intelligent control. It is expected that the workshop will provide many new ideas for industry multimedia computing processing which are very important for the development of the future world. The sooner we start this workshop, the better for the construction industry, local communities, and society in general.
+                
+            </p>
+        </div>
+    </section> -->
+    <section class="page-section bg-transparent mb-0" id="schedule">
+
+        <div class="container">
+
+            <h2 class="page-section-heading text-center text-uppercase  mb-5">Important Date:</h2>
+            <br>
+            <ul class="lead text-justify">
+                <li>Workshop paper submission deadline: <b style="color: red;">10 April 2026</b></li>
+                <br>
+                <li>Workshop paper notification: <b style="color: red;">25 April 2026</b></li>
+                <br>
+                <li>Workshop paper camera-ready: <b>15 May 2026</b></li>
+                <br>
+                <li>Workshop date: <b>9 July 2026</b></li>
+                <br>                
+            </ul>
+
+        </div>
+    </section>
+
+    <section class="page-section portfolio bg-light" id="submission">
+        <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Submission</h2>
+        <div class="container">
+            <ul class="lead">
+                <li><b>Submit a New Paper</b></li>
+                <p class="mt-3">
+                Papers must adhere to the standard ICME 2026 format (IEEE conference style, double-column, up to 6 pages including references) and be submitted via:
+                <a href="https://cmt3.research.microsoft.com/IEEEICMEW2026/Submission/Index" target="_blank">
+                        <button id="submit">Submit</button>
+                    </a>
+                </p>
+                <li><b>Template:</b></li>
+                <p class="mt-3">
+                    The template can be found via:
+                    <a href="https://2026.ieeeicme.org/author-information-and-submission-instructions/" target="_blank">
+                        <button id="submit">Template</button>
+                    </a>
+                </p>
+
+                <li><b>Important Notes:</b></li>
+                <p class="mt-3">
+                All Submissions will undergo a double-blind peer review process. Accepted papers will be presented by the authors and be included in the IEEE Xplore.
+                </p>
+
+                </ul>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- <section class="page-section bg-light mb-0" id="SteeringCommittee">
+
+        <div class="container">
+
+            <h2 class="page-section-heading text-center text-uppercase mb-5">Steering Committee</h2>
+
+            <br>
+            <ul class="lead text-justify">
+                <li><b>Xuequan Lu</b>, UWA, Australia</li><br>
+                <li><b>Imran Razzak</b>, MBZUAI, UAE</li><br>
+            </ul>
+        </div>
+
+        </div>
+    </section> -->
+    <section class="page-section bg-transparent" id="speakers">
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Keynote Speakers</h2>
+            
+<!--            <div class="row justify-content-center">-->
+<!--                <div class="col-lg-8 text-center">-->
+<!--                    <div class="keynote-placeholder">-->
+<!--                        <i class="fas fa-user-circle fa-5x mb-3" style="color: #666;"></i>-->
+<!--                        <h3 class="text-secondary mb-4">Keynote Speakers</h3>-->
+<!--                        <p class="lead">To be Confirmed...</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+            <!-- 当确认了演讲者后，可以使用下面的模板 -->
+           <div class="row justify-content-center">
+<div class="col-lg-11 col-xl-10 mb-5">
+        <div class="card h-100" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+            <div class="card-body p-4 p-md-5">
+
+                <!-- Speaker Photo and Name -->
+                <div class="text-center mb-4">
+                    <img class="rounded-circle mb-3"
+                         src="assets/img/xinjin.jpg"
+                         alt="Xin Jin"
+                         style="width: 220px; height: 220px; object-fit: cover;">
+
+                    <h3 class="card-title mb-2" style="font-weight: 700;">Xin Jin</h3>
+                </div>
+
+                <!-- Keynote Title -->
+                <div class="mb-4">
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Keynote Title
+                    </h5>
+                    <p class="lead mb-0" style="font-weight: 600; line-height: 1.7;">
+                        Build and Leverage World Model in the Latent Representation Space
+                    </p>
+                </div>
+
+                <!-- Abstract -->
+                <div class="mb-4">
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Abstract
+                    </h5>
+                    <p class="lead text-justify mb-0" style="line-height: 1.75;">
+                        World model is becoming a core technological paradigm connecting the digital and physical worlds.
+                        Their value lies in endowing intelligent agents with the ability to understand, reason, and interact
+                        in space, enabling machines to truly "enter" the physical world. This report will systematically
+                        outline the complete technological chain of spatial intelligence from 3D perception and world model
+                        construction to embodied task execution, and highlight the team's representative work in this field:
+                        the UniScene unified generation framework for autonomous driving and robotic scenarios; the DreamVLA
+                        model, which introduces world models into the VLA architecture to enhance long-range reasoning and
+                        action prediction capabilities through "world representation embedding"; benchmark datasets such as
+                        InterVLA &amp; SceneScribe-1M, filling the gaps in embodied interaction data and spatial geometric video
+                        scene data from the first-person perspective; the DeFI framework, which solves the forward-backward
+                        dynamics model learning process; and VLA-JEPA, which endows VLA models with efficient reasoning
+                        capabilities from the latent space level, etc.
+                    </p>
+                </div>
+
+                <!-- Biography -->
+                <div>
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Biography
+                    </h5>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        Xin Jin received his PhD degree from the University of Science and Technology of China (USTC).
+                        He is currently an Assistant Professor at the Eastern Institute of Technology, Ningbo, China.
+                        He was a visiting scholar at the Learning and Vision Lab of the National University of Singapore
+                        (NUS) from 2021 to 2022.
+                    </p>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        He has received several academic awards, including 2024 VSPC Rising Star, 2026 MSA TC Best Paper
+                        Award, the ACM SIGAI China Doctoral Dissertation Award, the Chinese Academy of Sciences President's
+                        Scholarship—Special Award, and the “Rising Star of Microsoft Research Asia” title. He has published
+                        over 40 papers in top-tier conferences and journals, including CVPR, ICCV, ECCV, NeurIPS, ACM MM,
+                        ICIP, ICME, ISCAS, VCIP, TIP, TMM, TCSVT, and Pattern Recognition, with nearly 9,000 Google Scholar
+                        citations. He was recognized as one of the top 2% of scientists worldwide by Stanford University in
+                        2024&amp;2025.
+                    </p>
+
+                    <p class="lead text-justify mb-0" style="line-height: 1.75;">
+                        He has actively contributed to international and domestic standardization efforts in image/video
+                        compression, such as MPEG VCM and China DCM (Data Coding for Machine). He has organized multiple
+                        tutorials and special sessions at major conferences, including CVPR 2024, ECCV 2024, VCIP 2024,
+                        and ICME 2025, focusing on generative AI, diffusion models, and visual disentanglement. He also
+                        served as a session chair at ICIP 2024. In CVPR 2024, ECCV 2024, ICCV 2025, he organized tutorial
+                        sessions and workshop related to “Visual Representation Learning of Disentanglement and
+                        Compositionality”. In VCIP 2024, he also built up a special session about “Generative AI for
+                        Image/Video Coding”.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="row justify-content-center">
+<div class="col-lg-11 col-xl-10 mb-5">
+    <div class="card h-100" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+            <div class="card-body p-4 p-md-5">
+
+                <!-- Speaker Photo and Name -->
+                <div class="text-center mb-4">
+                    <img class="rounded-circle mb-3"
+                         src="assets/img/Patrick.jpg"
+                         alt="Patrick Le Callet"
+                         style="width: 220px; height: 220px; object-fit: cover;">
+
+                    <h3 class="card-title mb-2" style="font-weight: 700;">Patrick Le Callet</h3>
+                </div>
+
+                <!-- Keynote Title -->
+                <div class="mb-4">
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Keynote Title
+                    </h5>
+                    <p class="lead mb-0" style="font-weight: 600; line-height: 1.7;">
+                        Should We Cross This Frontier? Embodied AI and Human Sustainability
+                    </p>
+                </div>
+
+                <!-- Abstract -->
+                <div class="mb-4">
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Abstract
+                    </h5>
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        The world is aging. As demographic shifts reshape our societies, maintaining health, autonomy, and quality of life has become one of the defining challenges of the coming decades. Artificial intelligence is increasingly presented as a technological response, with embodied AI expected to assist, collaborate with, and augment human capabilities in the physical world.
+                    </p>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        Recent advances are transforming embodied AI. Beyond classical imitation learning, new paradigms allow robots to learn through interaction and to autonomously acquire increasingly sophisticated behaviors. These developments promise more adaptive and resilient machines, capable of operating in complex, real-world environments. But they also invite a more fundamental question: what kind of embodied intelligence are we actually building, and for what purpose?
+                    </p>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        True embodiment cannot be reduced to placing a foundation model inside a robot. Following Gibson’s ecological theory of perception, intelligence emerges from the continuous coupling between an organism and its environment through action. Similarly, the Free Energy Principle describes cognition as an active process of self-maintenance, shaped by the perception–action loop and by the finitude of living systems, their limited energy, vulnerability, and need to survive. These principles suggest that intelligence is not simply computed but enacted through the dynamic relationship between body, environment, and self.
+                    </p>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        Yet today’s embodied AI remains, by design, an imitation of these processes. The more convincing this imitation becomes, the greater the temptation to attribute to machines properties such as agency, understanding, consciousness, or a genuine self. This may be the real frontier of embodied AI. The challenge is not only to develop increasingly capable systems, but also to preserve the conceptual distinction between simulating the dynamics of life and reproducing life itself. If embodied AI is to support human sustainability, we must ask not only what we can build, but also which frontier we should choose not to cross.                    </p>
+                </div>
+
+                <!-- Biography -->
+                <div>
+                    <h5 class="text-uppercase"
+                        style="font-weight: 700; color: #006699; border-left: 5px solid #006699; padding-left: 12px;">
+                        Biography
+                    </h5>
+
+                    <p class="lead text-justify" style="line-height: 1.75;">
+                        Prof Patrick Le Callet (Fellow, IEEE) received the M.Sc. and Ph.D. degrees in image processing from the Ecole Polytechnique de l’Université de Nantes. He was an Assistant Professor and a full-time Lecturer with the Department of Electrical Engineering, Technical Institute of the University of Nantes, from 1997 to 1999 and from 1999 to 2003, respectively. He led the Image and Video Communication Laboratory, CNRS IRCCyN, from 2006 to 2016. Since 2015, he has been the Scientific Director of the cluster Ouest Industries Creatives, a five-year program gathering over ten institutions (including three universities). He was one of the five members of the Steering Board of CNRS from 2013 to 2016. Since 2017, he has been one of the seven members of the Steering Board of the CNRS LS2N Laboratory (450 researchers) as a Representative of the Polytech Nantes. He is mostly involved in research dealing with the application of human vision modeling in image and video processing.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+
+    <section class="page-section bg-transparent mb-0" id="GeneralChairs">
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase mb-5">Workshop Organizers</h2>
+            <br>
+            <div class="row justify-content-center"> <!-- 添加justify-content-center使内容居中 -->
+
+                <!-- Yang Liu -->
+        <div class="col-12 mb-5">
+        <div class="d-flex align-items-start" style="gap:40px;">
+            <!-- 固定宽度头像列 -->
+        <div style="width:200px; flex:0 0 200px;">
+        <img class="rounded-circle"
+           src="assets/img/yang%20liu.gif" alt=""
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+        </div>
+        <!-- 内容列 -->
+        <div>
+            <h4><a href="https://yangliu.site/">Yang Liu</a></h4>
+            <p class="text-secondary">Tongji University, China</p>
+            <p class="lead" style="text-align: justify;">
+                <b>Dr. Yang Liu</b> is an Assistant Professor at Tongji University, China. Dr. Liu received his Ph.D.
+                from Fudan University (2025) and was a visiting scholar at the University of Toronto. His research
+                focuses on anomaly detection in embodied systems. He has published in ACM CSUR, IEEE TIP, TII, and
+                TIE, and served as Guest Editor for IEEE TCSS, Area Chair for BMVC 2025 and IEEE ICIP 2025, and
+                Workshop/Special Session Co-Chair for IEEE ICASSP, ICIP, and DSP.
+            </p>
+        </div>
+
+  </div>
+</div>
+                <!-- Jing Liu -->
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+
+    <!-- 固定宽度头像列 -->
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/Jing%20Liu.jpg" alt=""
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+
+    <!-- 内容列 -->
+    <div>
+      <h4><a href="https://scholar.google.com/citations?user=NTICGEsAAAAJ&hl=zh-CN">Jing Liu</a></h4>
+      <p class="text-secondary">University of British Columbia, Canada</p>
+      <p class="lead" style="text-align: justify;">
+        <b>Dr. Jing Liu</b> is a Postdoctoral Research Fellow at The University of British Columbia, Canada.
+        Dr. Liu received his Ph.D. from Fudan University (2023). His research interests include edge-cloud
+        collaboration, anomaly detection, and multimodal learning. He has published multiple first-author
+        papers in top tier venues and serves as a reviewer for IEEE TII, TCSVT, IoTJ, TITS, TMC, TNNLS,
+        ACM CSUR, and as a TPC member for CVPR, ECCV, ICCV, NeurIPS, ICLR, IJCAI, and ACM MM.
+      </p>
+    </div>
+
+  </div>
+</div>
+        <!-- Wei Zhou -->
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+
+    <!-- 固定宽度头像列 -->
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/weizhou23.jpg" alt=""
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+
+    <!-- 内容列 -->
+    <div>
+      <h4><a href="https://weizhou-geek.github.io/">Wei Zhou</a></h4>
+      <p class="text-secondary">Cardiff University, UK</p>
+      <p class="lead" style="text-align: justify;">
+        <b>Dr. Wei Zhou</b> is an Assistant Professor (UK Lecturer) at Cardiff University. Wei’s research interests
+        mainly focus on perceptual image processing, multimodality, and visual computing for healthcare. Dr Zhou
+        has published over 70 papers in recent years, including publications in top-tier venues, e.g., IEEE TIP,
+        IEEE TMM, IEEE TCSVT, IEEE TMI, CVPR, ACM MM, MICCAI, etc. Wei serves as General Chair for the 1st Cardiff
+        Image & Vision Computing Workshop and Chair for the Elections Committee of IEEE UK & Ireland SPS Chapter.
+        Wei is now an Associate Editor of IEEE Transactions on Neural Networks and Learning Systems (TNNLS),
+        Pattern Recognition, Neurocomputing, Springer Signal, Image and Video Processing, and Human-centric
+        Computing and Information Sciences. Wei has also served as the Topic Editor and Guest Editor for many
+        journals, such as Elsevier Displays; the Area Chair for ACM MM 2024, ICME 2025, and IJCNN 2025; the Lead
+        Special Session Chair for IEEE ICME 2025, IEEE QoMEX 2025, IEEE MMSP 2023, and the Special Session
+        Co-Chair for IEEE ICIP 2025 and 2024.
+      </p>
+    </div>
+
+  </div>
+</div>
+                <!-- Lulu Guo -->
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+
+    <!-- 固定宽度头像列 -->
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/Lulu%20Guo.jpg" alt=""
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+
+    <!-- 内容列 -->
+    <div>
+      <h4><a href="https://scholar.google.com.hk/citations?user=0sUbiwQAAAAJ&hl=zh-CN&oi=ao">Lulu Guo</a></h4>
+      <p class="text-secondary">Tongji University, China</p>
+      <p class="lead" style="text-align: justify;">
+        <b>Dr. Lulu Guo</b> is currently a Research Professor at Tongji University, Shanghai, China. He received
+        the B.S. degree in vehicle engineering and the Ph.D. degree in control engineering from Jilin University,
+        Changchun, China, in 2014 and 2019, respectively. Before joining Tongji University, he was a Postdoctoral
+        Research Associate with the University of Georgia, Athens, GA, USA. His current research interests
+        include advanced vehicle control, energy management, and vehicle cybersecurity.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+                                <!-- Minghao Zou -->
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+
+    <!-- 固定宽度头像列 -->
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/Minghao_Zou.jpg" alt=""
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+
+    <!-- 内容列 -->
+    <div>
+      <h4><a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=Z4dJMwkAAAAJ">Minghao Zou</a></h4>
+      <p class="text-secondary">Cardiff University, UK</p>
+      <p class="lead" style="text-align: justify;">
+        <b>Dr. Minghao Zou</b> is a postdoctoral researcher at Cardiff University. His research interests span computer vision and process mining, with a particular focus on action recognition, object detection, and human-object interaction detection. He serves as a reviewer for several journals and conferences, such as IEEE TCSVT, IEEE TNNLS, ACM MM, IEEE TCSS, ACM TOMM, and Pattern Recognition.
+      </p>
+    </div>
+
+  </div>
+</div>
+    
+            </div>
+        </div>
+        </div>
+    </section>
+
+
+    <section class="page-section bg-light mb-0" id="ProgramCommittee">
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase mb-5">Program Committee</h2>
+            <!--
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="keynote-placeholder">
+                        <i class="fas fa-user-circle fa-5x mb-3" style="color: #666;"></i>
+                        <h3 class="text-secondary mb-4">Program Committee</h3>
+                        <p class="lead">To be Confirmed...</p>
+                    </div>
+                </div>
+            </div>
+            -->
+     <!--<h3>Topics</h3>-->
+            <p class="lead text-justify">
+                <ul class="lead">
+                    <li><b>Lei Zhang, Tongji University.</b></li>
+                    <li><b>Yuanyuan Meng, Shanghai Creative Studies Institute.</b></li>
+                    <li><b>Jing Cheng, East China Normal University.</b></li>
+                    <li><b>Boan Chen, Shanghai Jiao Tong University.</b></li>
+                    <li><b>Peng Sun, Duke Kunshan University.</b></li>
+                    <li><b>Chengfang Li, Suzhou Institute of Biomedical Engineering and Technology, Chinese Academy of Sciences.</b></li>
+                    <li><b>Di Li, Ningbo University.</b></li>
+                    <li><b>Siao Liu, Soochow University.</b></li>
+                    <li><b>Jiaqi Luo, Soochow University.</b></li>
+                    <li><b>Yanjie Dong, Shenzhen MSU-BIT University.</b></li>
+                    <li><b>Haihan Duan, Shenzhen MSU-BIT University.</b></li>
+                    <li><b>Yuqing Lin, Tongji University.</b></li>
+                    <li><b>Shuyong Gao, Carnegie Mellon University.</b></li>
+                    <li><b>Zhenchao Ma, The University of British Columbia.</b></li>
+                    <li><b>Yan Wang, East China Normal University.</b></li>
+                    <li><b>Dingkang Yang, Fudan University.</b></li>
+                    <li><b>Min Zhou, Tongji University.</b></li>
+        </ul>
+
+            <section class="page-section portfolio bg-light" id="presentations">
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">Presentations</h2>
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Private Speech Classification without Collapse: Stabilized DP Training and Offline Distillation</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 2:00 pm - Jul 9 2:15 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">We study example-level private supervised speech classification under a practical release constraint: training may access privileged side information, but the released model must be audio-only. This setting is important because speech systems can often exploit richer side...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Yadi Wen (Taiyuan University of Technology); Enji Liang (Taiyuan University of Technology); Rong DU (Taiyuan University of Technology); Yue Fu (Taiyuan University of Technology); Tianxin li (University of Michigan, Ann Arbor)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">PrivGPS for Wearables: I Emerge from Fog with a Twinkle</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 2:15 pm - Jul 9 2:30 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Wearable AI and voice-first companions often require continuous location access, increasing point and trajectory privacy risks. We present Twinkle GPS, a practical GI-based framework that pairs an always-on low-precision baseline with intent-triggered high-utility bursts, adds a...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Yadi Wen (Taiyuan University of Technology); Rong DU (Taiyuan University of Technology); Enji Liang (Taiyuan University of Technology); Yue Fu (Taiyuan University of Technology); Tianxin li (University of Michigan, Ann Arbor)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Centralized Task Planning with LLMs for Robust Human-Robot Collaboration</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 2:30 pm - Jul 9 2:45 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Human-robot collaboration (HRC) in shared environments remains challenging due to partial observability, dynamic changes, and unpredictable human behavior, which often lead to inconsistent task understanding and redundant or conflicting actions among agents. Effective...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Shao-Ting Hsu (National Yang Ming Chiao Tung University); Chao-Chi Liao (National Yang Ming Chiao Tung University); Yu-chee Tseng (National Yang Ming Chiao Tung University); Cheng-Kuan Lin (National Yang Ming Chiao Tung University)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">HR-LLM: Hierarchical Reasoning and Dynamic Iteration with Large Language Models for Real-Time Behavior Goal Prediction</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 2:45 pm - Jul 9 3:00 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Abstract—Predicting a user’s interaction target early and accurately is critical for responsive AR telepresence systems, where participants are located in heterogeneous physical spaces. Earlier approaches mainly rely on rules, geometric cues, or motion patterns, and often struggle to...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Yudeng Xin (University of Melbourne); Ziqi Chen (School of Computer Science and Technology, Xi’an Jiaotong Un...); Zhiwen Wang (School of Computer Science and Technology, Xi’an Jiaotong Un...)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Emotion Recognition from EEG Signals using Wavelet Graph Convolutions and Nash Bargaining-based Feature Fusion</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 3:00 pm - Jul 9 3:15 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Emotion recognition from psychological signals including electroencephalogram (EEG) has garnered significant attention due to its potential to enable intelligent and adaptative human-computer interaction. However, the non-Euclidean structure, high dimensionality, and noise...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Asfak Ali (Jadavpur University); Jotiraditya Banerjee (Jadavpur University); Rajdeep Pal (St Thomas’ College of Engineering and Technology); Vyacheslav Gulvanskii (Saint Petersburg Electrotechnical University); Dmitrii Kaplun (Saint Petersburg Electrotechnical University); Ram Sarkar (Jadavpur University)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Leveraging Pre-Trained Models for SDWN-Enabled Semantic Communication System</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 3:15 pm - Jul 9 3:30 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">As wireless networks carry more multimedia traffic, conventional bit-centric transmission limits task-oriented efficiency. Semantic communication sends task-relevant meaning instead of raw bits, but end-to-end designs are often task-specific and costly to retrain. We build semantic...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Xiaoxiong Yang (University of Electronic Science and Technology of China, Na...); Zhihao Wang (University of Electronic Science and Technology of China); Dingde Jiang (University of Electronic Science and Technology of China); Zhilan Lyu (Xidian University)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Uncertainty-Guided Sparse Refinement for Action Chunking Transformer Policies</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Oral</span>
+                                <span class="presentation-time">Jul 9 3:30 pm - Jul 9 3:45 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Learning chunk-based visuomotor policies for long-horizon robot manipulation remains challenging. Recent action-chunking methods have shown promising performance by predicting temporally extended action sequences. However, their failures are often dominated...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Chenyang Wang (Soochow University); Yuntian Wang (Soochow University); Xiaoxiong Yang (University of Electronic Science and Technology of China, Na...); Dingde Jiang (University of Electronic Science and Technology of China); Siao Liu (Soochow University); Yang Liu (Tongji University)</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Enhancing Vision and Language Navigation via Cross-modal Graph Representation with Multi-Scale Alignment</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Poster</span>
+                                <span class="presentation-time">Jul 9 3:45 pm - Jul 9 4:00 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Vision-and-Language Navigation (VLN) requires an agent to both interpret linguistic instructions and visual scenes, and to analyze their cross-modal semantic relationships for accurate decision-making. Most existing methods rely on heterogeneous multimodal feature...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Zihao Dong (University of Jinan); Hao Wan (University of Jinan); Caiyun Huang (University of Jinan); Runmin Cong (Shandong University); Xiuli Shao (Nankai University)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-4">
+                    <div class="card h-100 presentation-card">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Embodied Multimedia: A Tutorial</h4>
+                            <p class="mb-3">
+                                <span class="presentation-type">Poster</span>
+                                <span class="presentation-time">Jul 9 4:00 pm - Jul 9 4:15 pm</span>
+                            </p>
+                            <p class="presentation-abstract mb-3">Traditional multimedia technology has been built around optimizing content delivery for human observers, from perceptually driven compression standards to human-centric quality metrics. With the rapid rise of embodied intelligence, autonomous agents must perceive,...</p>
+                            <p class="presentation-authors mb-0"><b>Authors:</b> Yang Liu (Tongji University); Wei Zuo (Fudan University); Guanwei Zhao (Tongji University); Juncen Guo (Fudan University); Jiangchuan Liu (Simon Fraser University, Canada); Abdulmotaleb El Saddik (University-of-Ottawa); Liang Song (Fudan University)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!--
+            <br>
+            <div class="row">
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/hong%20chen.jpg"
+           alt="Hong Chen (IEEE Fellow)"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Hong Chen (IEEE Fellow)</b></h4>
+      <p class="lead">Distinguished Professor</p>
+      <p class="lead">
+        Tongji University, China.<br>
+        Former Director of State Key Laboratory of Automotive Simulation and Control.
+        Research interests: model predictive control and applications in mechatronic systems.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/jiangchuan%20Liu.jpg"
+           alt="Jiangchuan Liu (IEEE Fellow)"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Jiangchuan Liu (IEEE Fellow)</b></h4>
+      <p class="lead">Professor</p>
+      <p class="lead">
+        Simon Fraser University, Canada.<br>
+        Fellow of Royal Society of Canada and Canadian Academy of Engineering.
+        Co-recipient of IEEE INFOCOM Test of Time Paper Award (2015) and ACM Multimedia
+        Best Paper Award (2012). TPC Chair of IEEE INFOCOM 2021.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/chunlin%20chen.jpg"
+           alt="Chunlin Chen (IEEE Fellow)"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Chunlin Chen (IEEE Fellow)</b></h4>
+      <p class="lead">Professor</p>
+      <p class="lead">
+        Nanjing University, China.<br>
+        Research interests: reinforcement learning, robotics, and autonomous driving.
+        Published over 80 papers and developed 20+ intelligent unmanned systems.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/weizhou23.jpg"
+           alt="Lei Zhang"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Lei Zhang</b></h4>
+      <p class="lead">Distinguished Professor</p>
+      <p class="lead">
+        Tongji University, China.<br>
+        Ph.D. from Chinese Academy of Science (2008). Published 150 papers,
+        authorized 50+ patents, and published 5 monographs in signal analysis
+        and AI system optimization.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/peng%20sun.jpg"
+           alt="Peng Sun (IEEE Senior Member)"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Peng Sun (IEEE Senior Member)</b></h4>
+      <p class="lead">Assistant Professor</p>
+      <p class="lead">
+        Duke Kunshan University, China.<br>
+        Ph.D. from University of Ottawa (2016). Research interests: intelligent
+        transportation systems, Internet of Vehicles, and network optimization.
+        Associate Editor for ACM Computing Surveys.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="col-12 mb-5">
+  <div class="d-flex align-items-start" style="gap:40px;">
+    <div style="width:200px; flex:0 0 200px;">
+      <img class="rounded-circle"
+           src="assets/img/Leung.jpg"
+           alt="Victor C.M. Leung (IEEE Life Fellow)"
+           style="width:200px !important;height:200px !important;object-fit:cover;display:block;border-radius:50% !important;">
+    </div>
+    <div>
+      <h4><b>Victor C.M. Leung (IEEE Life Fellow)</b></h4>
+      <p class="lead">
+        Dean of AI Research Institute, Shenzhen MSU-BIT University, China<br>
+        Distinguished Professor, Shenzhen University.<br>
+        Emeritus Professor, University of British Columbia.
+      </p>
+      <p class="lead">
+        Over 70,000 citations; Clarivate Highly Cited Researcher.
+      </p>
+    </div>
+  </div>
+</div>
+
+</div>
+ -->
+        </div>>
+    </section>
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <div class="row">
+
+                <!-- Footer Location -->
+                <div class="col-lg-3 mb-5 mb-lg-0">
+                </div>
+
+                <!-- Footer Social Icons -->
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h4 class="text-uppercase mb-4">For inquiries, please contact: workshops@2026.ieeeicme.org</h4>
+                    <!-- <a class="btn btn-outline-light btn-social mx-1" href="#">
+                           <i class="fab fa-fw fa-facebook-f"></i>
+                         </a> -->
+                    <!-- <a class="btn btn-outline-light btn-social mx-1" href="https://twitter.com/scik_workshop"
+                        target="_blank">
+                        <i class="fab fa-fw fa-twitter"></i>
+                    </a>
+                    <a class="btn btn-outline-light btn-social mx-1" href="https://www.linkedin.com/groups/9300118/">
+                          <i class="fab fa-fw fa-linkedin-in"></i>
+                    </a> -->
+                    <!-- 
+                        <a class="btn btn-outline-light btn-social mx-1" href="#">
+                          <i class="fab fa-fw fa-dribbble"></i>
+                        </a> -->
+                </div>
+
+                <!-- Footer About Text -->
+                <div class="col-lg-3">
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copyright Section -->
+    <section class="copyright py-4 text-center text-white">
+        <div class="container">
+            <small>Copyright &copy; Synergizing Embodied Multimedia: When Multimodal Signal Processing Meets Embodied Intelligence</small>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button (Only visible on small and extra-small screen sizes) -->
+    <div class="scroll-to-top d-lg-none position-fixed ">
+        <a class="js-scroll-trigger d-block text-center text-white rounded" href="#page-top">
+            <i class="fa fa-chevron-up"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Third party plugin JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <!-- Contact form JS-->
+    <script src="assets/mail/jqBootstrapValidation.js"></script>
+    <script src="assets/mail/contact_me.js"></script>
+    <!-- Core theme JS-->
+    <script src="assets/js/scripts.js"></script>
+    <script src="assets/js/moment.js"></script>
+    <script src="assets/js/moment-timezone-with-data.js"></script>
+    <script src="assets/js/myjs.js"></script>
+</body>
+
+</html>
